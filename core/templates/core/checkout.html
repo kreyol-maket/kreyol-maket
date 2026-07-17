@@ -1,0 +1,145 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<div class="checkout-container">
+
+    <div class="checkout-title">
+        Finalize Kòmand Ou
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <!-- FULL NAME -->
+
+        <div class="form-group">
+
+            <label>Non Konplè</label>
+
+            <input
+                type="text"
+                name="full_name"
+                required
+            >
+
+        </div>
+
+        <!-- PHONE -->
+
+        <div class="form-group">
+
+            <label>Nimewo Telefòn</label>
+
+            <input
+                type="text"
+                name="phone"
+                required
+            >
+
+        </div>
+
+        <!-- ADDRESS -->
+
+        <div class="form-group">
+
+            <label>Adrès Livrezon</label>
+
+            <textarea
+                name="address"
+                rows="4"
+                required
+            ></textarea>
+
+        </div>
+
+        <!-- TOTAL -->
+
+        <div class="checkout-total">
+
+            Total:
+            <span>
+                ${{ total }}
+            </span>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button type="submit" class="checkout-btn">
+
+            Konfime Kòmand
+
+        </button>
+
+    </form>
+
+</div>
+
+<style>
+
+.checkout-container{
+    padding:15px;
+    padding-bottom:120px;
+}
+
+.checkout-title{
+    font-size:30px;
+    font-weight:900;
+    margin-bottom:25px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.form-group input,
+.form-group textarea{
+    width:100%;
+    border:none;
+    background:white;
+    padding:15px;
+    border-radius:15px;
+    font-size:16px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.06);
+    outline:none;
+}
+
+.checkout-total{
+    margin-top:30px;
+    font-size:28px;
+    font-weight:900;
+}
+
+.checkout-total span{
+    color:#005eff;
+}
+
+.checkout-btn{
+    width:100%;
+    margin-top:20px;
+    border:none;
+    background:#005eff;
+    color:white;
+    padding:18px;
+    border-radius:16px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.checkout-btn:hover{
+    background:#003fc7;
+}
+
+</style>
+
+{% endblock %}

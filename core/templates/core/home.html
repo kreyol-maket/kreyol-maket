@@ -1,0 +1,409 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO BANNER -->
+<div class="hero-banner">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <h1>
+                Livrezon rapid,<br>
+                pri ki ba!
+            </h1>
+
+            <p>
+                Achte pwodwi ou bezwen yo fasil sou Kreyòl Makèt.
+            </p>
+
+            <a href="#products">
+                <button class="hero-btn">
+                    Livrezon Rapid
+                </button>
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="{% static 'images/banner.png' %}" alt="Banner">
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SEARCH -->
+<div class="search-container">
+
+    <form action="{% url 'home' %}" method="GET" class="search-form">
+
+        {% if selected_category %}
+            <input 
+                type="hidden"
+                name="category"
+                value="{{ selected_category }}"
+            >
+        {% endif %}
+
+        <input 
+            type="text"
+            name="q"
+            value="{{ query|default:'' }}"
+            placeholder="🔍 Kisa w ap chèche ?"
+            class="search-input"
+        >
+
+        <button type="submit" class="search-btn">
+            Chèche
+        </button>
+
+    </form>
+
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories">
+
+    <a href="{% url 'home' %}">
+        <button class="category-btn active">
+            Tout
+        </button>
+    </a>
+
+    <a href="?category=Telefòn&q={{ query|default:'' }}">
+        <button class="category-btn">
+            📱 Telefòn
+        </button>
+    </a>
+
+    <a href="?category=Laptop&q={{ query|default:'' }}">
+        <button class="category-btn">
+            💻 Laptop
+        </button>
+    </a>
+
+    <a href="?category=Mèb&q={{ query|default:'' }}">
+        <button class="category-btn">
+            🛋️ Mèb
+        </button>
+    </a>
+
+    <a href="?category=Kenkayri&q={{ query|default:'' }}">
+        <button class="category-btn">
+            🔧 Kenkayri
+        </button>
+    </a>
+
+    <a href="?category=Rad&q={{ query|default:'' }}">
+        <button class="category-btn">
+            👕 Rad
+        </button>
+    </a>
+<a href="?category=Manje&q={{ query|default:'' }}">
+
+    <button class="category-btn">
+        🍚 Manje
+    </button>
+
+</a>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products" class="products-section">
+
+    <div class="section-title">
+        Bon Plan Pou Ou
+    </div>
+
+    <div class="products-grid">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/default.png' %}" alt="Default">
+                {% endif %}
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="product-name">
+                    {{ product.name }}
+                </div>
+
+                <div class="product-price">
+                    ${{ product.price }}
+                </div>
+
+                <a href="{% url 'add_to_cart' product.id %}">
+                    <button class="buy-btn">
+                        Achte Kounye a
+                    </button>
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <h3 class="empty-text">
+            Pa gen pwodwi disponib
+        </h3>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<style>
+
+/* BODY */
+
+body{
+    background:#f5f7fb;
+    font-family:Arial,sans-serif;
+}
+
+/* HERO */
+
+.hero-banner{
+    background:linear-gradient(135deg,#0047ff,#001b66);
+    border-radius:25px;
+    margin:15px;
+    padding:25px;
+    color:white;
+    overflow:hidden;
+}
+
+.hero-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.hero-text h1{
+    font-size:34px;
+    line-height:1.2;
+    margin-bottom:10px;
+}
+
+.hero-text p{
+    font-size:15px;
+    opacity:0.9;
+    margin-bottom:18px;
+}
+
+.hero-btn{
+    background:#ffcc00;
+    color:black;
+    border:none;
+    padding:12px 22px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.hero-image img{
+    width:220px;
+    max-width:100%;
+}
+
+/* SEARCH */
+
+.search-container{
+    padding:10px 15px;
+}
+
+.search-form{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.search-input{
+    flex:1;
+    height:55px;
+    border:none;
+    border-radius:18px;
+    padding:0 20px;
+    font-size:16px;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    outline:none;
+}
+
+.search-btn{
+    height:55px;
+    padding:0 22px;
+    border:none;
+    border-radius:18px;
+    background:#0047ff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:15px;
+}
+
+/* CATEGORIES */
+
+.categories{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:10px 15px 20px;
+}
+
+.category-btn{
+    border:none;
+    background:white;
+    padding:12px 18px;
+    border-radius:14px;
+    font-weight:bold;
+    cursor:pointer;
+    white-space:nowrap;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.category-btn:hover{
+    background:#0047ff;
+    color:white;
+}
+
+.active{
+    background:#0047ff;
+    color:white;
+}
+
+/* TITLE */
+
+.section-title{
+    font-size:30px;
+    font-weight:900;
+    padding:0 15px;
+    margin-bottom:10px;
+}
+
+/* PRODUCTS */
+
+.products-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    padding:15px;
+    padding-bottom:120px;
+}
+
+.product-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 2px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-5px);
+}
+
+.product-image{
+    width:100%;
+    height:180px;
+    background:#f3f3f3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.product-image img{
+    width:130px;
+    height:130px;
+    object-fit:contain;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.product-name{
+    font-size:18px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.product-price{
+    color:#0047ff;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.buy-btn{
+    width:100%;
+    border:none;
+    background:#0047ff;
+    color:white;
+    padding:12px;
+    border-radius:12px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.buy-btn:hover{
+    background:#002ea8;
+}
+
+.empty-text{
+    padding:20px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hero-content{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-text h1{
+        font-size:28px;
+    }
+
+    .hero-image img{
+        width:180px;
+    }
+
+    .products-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .product-image{
+        height:150px;
+    }
+
+    .product-image img{
+        width:100px;
+        height:100px;
+    }
+
+    .search-btn{
+        padding:0 15px;
+    }
+
+}
+
+</style>
+
+{% endblock %}

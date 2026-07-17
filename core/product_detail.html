@@ -1,0 +1,445 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ht">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | Kreyòl Makèt</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            max-width:430px;
+            margin:auto;
+            min-height:100vh;
+            padding-bottom:120px;
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+        /* HEADER */
+
+        .header{
+            background:linear-gradient(135deg,#0047ff,#001b66);
+            color:white;
+            padding:20px;
+            border-bottom-left-radius:28px;
+            border-bottom-right-radius:28px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .top-bar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        }
+
+        .back-btn{
+            width:42px;
+            height:42px;
+            background:rgba(255,255,255,0.2);
+            border-radius:12px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            font-size:20px;
+            font-weight:bold;
+        }
+
+        .logo{
+            font-size:24px;
+            font-weight:900;
+        }
+
+        .cart-icon{
+            width:42px;
+            height:42px;
+            background:#ffcc00;
+            border-radius:12px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:20px;
+        }
+
+        .header-title{
+            font-size:30px;
+            font-weight:900;
+            line-height:1.2;
+        }
+
+        .header-subtitle{
+            margin-top:10px;
+            opacity:0.9;
+            font-size:15px;
+        }
+
+        /* PRODUCT */
+
+        .product-container{
+            padding:20px;
+        }
+
+        .product-card{
+            background:white;
+            border-radius:28px;
+            overflow:hidden;
+            box-shadow:0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .product-image{
+            width:100%;
+            height:330px;
+            background:#f3f5ff;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            position:relative;
+        }
+
+        .product-image img{
+            width:240px;
+            height:240px;
+            object-fit:contain;
+            transition:0.3s;
+        }
+
+        .product-image img:hover{
+            transform:scale(1.05);
+        }
+
+        .badge{
+            position:absolute;
+            top:15px;
+            left:15px;
+            background:#ffcc00;
+            color:black;
+            padding:8px 14px;
+            border-radius:30px;
+            font-size:13px;
+            font-weight:bold;
+        }
+
+        .product-info{
+            padding:22px;
+        }
+
+        .product-category{
+            color:#0047ff;
+            font-size:14px;
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        .product-name{
+            font-size:32px;
+            font-weight:900;
+            margin-bottom:12px;
+            color:#111;
+        }
+
+        .product-price{
+            color:#0047ff;
+            font-size:32px;
+            font-weight:bold;
+            margin-bottom:18px;
+        }
+
+        .product-description{
+            background:#f7f9ff;
+            padding:18px;
+            border-radius:18px;
+            line-height:1.8;
+            font-size:15px;
+            color:#555;
+            margin-bottom:25px;
+        }
+
+        /* FEATURES */
+
+        .features{
+            display:flex;
+            justify-content:space-between;
+            gap:12px;
+            margin-bottom:25px;
+        }
+
+        .feature-box{
+            flex:1;
+            background:#f7f9ff;
+            padding:15px;
+            border-radius:18px;
+            text-align:center;
+        }
+
+        .feature-icon{
+            font-size:24px;
+            margin-bottom:8px;
+        }
+
+        .feature-text{
+            font-size:13px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        /* BUTTON */
+
+        .buy-btn{
+            width:100%;
+            border:none;
+            padding:18px;
+            border-radius:18px;
+            background:linear-gradient(135deg,#0047ff,#002ea8);
+            color:white;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+            box-shadow:0 4px 15px rgba(0,71,255,0.3);
+        }
+
+        .buy-btn:hover{
+            transform:translateY(-3px);
+        }
+
+        /* DELIVERY */
+
+        .delivery-box{
+            margin-top:20px;
+            background:white;
+            border-radius:20px;
+            padding:18px;
+            box-shadow:0 2px 12px rgba(0,0,0,0.08);
+        }
+
+        .delivery-title{
+            font-size:18px;
+            font-weight:bold;
+            margin-bottom:12px;
+        }
+
+        .delivery-item{
+            display:flex;
+            align-items:center;
+            gap:12px;
+            margin-bottom:12px;
+            color:#444;
+            font-size:15px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px){
+
+            .product-name{
+                font-size:28px;
+            }
+
+            .product-price{
+                font-size:28px;
+            }
+
+            .product-image{
+                height:280px;
+            }
+
+            .product-image img{
+                width:200px;
+                height:200px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="top-bar">
+
+            <a href="{% url 'home' %}">
+                <div class="back-btn">
+                    ←
+                </div>
+            </a>
+
+            <div class="logo">
+                Ricotech
+            </div>
+
+            <a href="{% url 'cart' %}">
+                <div class="cart-icon">
+                    🛒
+                </div>
+            </a>
+
+        </div>
+
+        <div class="header-title">
+            Pwodwi Premium
+        </div>
+
+        <div class="header-subtitle">
+            Achte fasil sou Kreyòl Makèt
+        </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+
+    <div class="product-container">
+
+        <div class="product-card">
+
+            <div class="product-image">
+
+                <div class="badge">
+                    Nouvo
+                </div>
+
+                {% if product.image %}
+
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+                {% else %}
+
+                    <img src="{% static 'images/default.png' %}" alt="Default">
+
+                {% endif %}
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="product-category">
+                    {{ product.category }}
+                </div>
+
+                <div class="product-name">
+                    {{ product.name }}
+                </div>
+
+                <div class="product-price">
+                    ${{ product.price }}
+                </div>
+
+                <div class="product-description">
+
+                    {% if product.description %}
+
+                        {{ product.description }}
+
+                    {% else %}
+
+                        Pwodwi kalite siperyè disponib sou Kreyòl Makèt ak livrezon rapid atravè peyi a.
+
+                    {% endif %}
+
+                </div>
+
+                <!-- FEATURES -->
+
+                <div class="features">
+
+                    <div class="feature-box">
+
+                        <div class="feature-icon">
+                            🚚
+                        </div>
+
+                        <div class="feature-text">
+                            Livrezon Rapid
+                        </div>
+
+                    </div>
+
+                    <div class="feature-box">
+
+                        <div class="feature-icon">
+                            🔒
+                        </div>
+
+                        <div class="feature-text">
+                            Paiement Sekirize
+                        </div>
+
+                    </div>
+
+                    <div class="feature-box">
+
+                        <div class="feature-icon">
+                            ⭐
+                        </div>
+
+                        <div class="feature-text">
+                            Bon Kalite
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BUY BUTTON -->
+
+                <a href="{% url 'add_to_cart' product.id %}">
+
+                    <button class="buy-btn">
+                        🛒 Achte Kounye a
+                    </button>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- DELIVERY INFO -->
+
+        <div class="delivery-box">
+
+            <div class="delivery-title">
+                Enfòmasyon Livrezon
+            </div>
+
+            <div class="delivery-item">
+                🚚 Livrezon rapid nan tout depatman
+            </div>
+
+            <div class="delivery-item">
+                💳 Peman disponib sou livrezon
+            </div>
+
+            <div class="delivery-item">
+                📞 Sipò kliyan 24/7
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

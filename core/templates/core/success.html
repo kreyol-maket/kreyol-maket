@@ -1,0 +1,103 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<div class="success-container">
+
+    <div class="success-icon">
+        ✅
+    </div>
+
+    <div class="success-title">
+        Kòmand Ou Resevwa
+    </div>
+
+    <div class="success-message">
+
+        Mèsi paske ou fè konfyans Kreyòl Makèt.
+        Nou pral kontakte ou trè byento pou livrezon an.
+
+    </div>
+
+    <div class="success-order">
+
+        Nimewo Kòmand:
+        <span>
+            #{{ order.id }}
+        </span>
+
+    </div>
+
+    <a href="{% url 'home' %}">
+
+        <button class="home-btn">
+
+            Kontinye Achte
+
+        </button>
+
+    </a>
+
+</div>
+
+<style>
+
+.success-container{
+    padding:25px;
+    text-align:center;
+    padding-bottom:120px;
+}
+
+.success-icon{
+    font-size:90px;
+    margin-top:40px;
+    margin-bottom:20px;
+}
+
+.success-title{
+    font-size:34px;
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.success-message{
+    font-size:18px;
+    line-height:1.7;
+    color:#555;
+    margin-bottom:30px;
+}
+
+.success-order{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.08);
+    font-size:20px;
+    font-weight:bold;
+}
+
+.success-order span{
+    color:#005eff;
+    font-size:26px;
+}
+
+.home-btn{
+    width:100%;
+    border:none;
+    background:#005eff;
+    color:white;
+    padding:18px;
+    border-radius:16px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.home-btn:hover{
+    background:#003fc7;
+}
+
+</style>
+
+{% endblock %}

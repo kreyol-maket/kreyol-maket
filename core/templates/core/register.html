@@ -1,0 +1,93 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>Kreye Kont</h1>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <input type="text" name="username" placeholder="Non itilizatè" required>
+
+            <input type="email" name="email" placeholder="Email" required>
+
+            <input type="password" name="password" placeholder="Modpas" required>
+
+            <button type="submit">
+                Kreye Kont
+            </button>
+
+        </form>
+
+        <a href="{% url 'login' %}">
+            Ou deja gen kont?
+        </a>
+
+    </div>
+
+</div>
+
+<style>
+
+.auth-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.auth-card{
+    width:100%;
+    max-width:450px;
+    background:white;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 2px 15px rgba(0,0,0,0.08);
+}
+
+.auth-card h1{
+    margin-bottom:25px;
+    text-align:center;
+}
+
+.auth-card form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.auth-card input{
+    height:55px;
+    border:none;
+    background:#f5f7fb;
+    border-radius:15px;
+    padding:0 15px;
+    font-size:16px;
+}
+
+.auth-card button{
+    height:55px;
+    border:none;
+    border-radius:15px;
+    background:#0047ff;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.auth-card a{
+    display:block;
+    margin-top:20px;
+    text-align:center;
+    color:#0047ff;
+}
+
+</style>
+
+{% endblock %}
