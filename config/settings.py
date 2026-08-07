@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-#3p2!_14z8sjpf4v7dw*n@igx!jw(@3)c(nj(_5c*(4c1g2zh@
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "kreyol-maket.onrender.com",
+    "127.0.0.1",
+    "localhost",
+]
 
 
 # Application definition
